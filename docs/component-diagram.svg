@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a3656" />
+    </marker>
+  </defs>
+
+  <rect x="10" y="10" width="1180" height="680" rx="12" fill="#0b0d12" stroke="#26304a" />
+
+  <rect x="40" y="40" width="170" height="50" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="125" y="70" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#e9eef7">User</text>
+
+  <rect x="230" y="30" width="640" height="640" rx="12" fill="none" stroke="#2a3656" stroke-dasharray="6 4" />
+  <text x="250" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#9fb2d4">Frontend (React)</text>
+
+  <rect x="260" y="70" width="170" height="50" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="345" y="100" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">App</text>
+
+  <rect x="260" y="150" width="200" height="50" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="360" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">SectionA</text>
+
+  <rect x="260" y="230" width="200" height="50" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="360" y="260" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">SectionB</text>
+
+  <rect x="260" y="320" width="200" height="50" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="360" y="350" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">FormControls</text>
+
+  <rect x="260" y="400" width="200" height="50" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="360" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">HistogramChart</text>
+
+  <rect x="520" y="150" width="200" height="50" rx="8" fill="#0f1422" stroke="#2a3656" />
+  <text x="620" y="180" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">analysis.js</text>
+
+  <rect x="520" y="220" width="200" height="50" rx="8" fill="#0f1422" stroke="#2a3656" />
+  <text x="620" y="250" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">math.js</text>
+
+  <rect x="520" y="310" width="200" height="50" rx="8" fill="#0f1422" stroke="#2a3656" />
+  <text x="620" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">nbpClient.js</text>
+
+  <rect x="520" y="380" width="200" height="50" rx="8" fill="#0f1422" stroke="#2a3656" />
+  <text x="620" y="410" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">errorHandling.js</text>
+
+  <rect x="520" y="450" width="200" height="50" rx="8" fill="#0f1422" stroke="#2a3656" />
+  <text x="620" y="480" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">dateRange.js</text>
+
+  <rect x="520" y="520" width="200" height="50" rx="8" fill="#0f1422" stroke="#2a3656" />
+  <text x="620" y="550" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">dateUtils.js</text>
+
+  <rect x="520" y="590" width="200" height="50" rx="8" fill="#0f1422" stroke="#2a3656" />
+  <text x="620" y="620" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">constants.js</text>
+
+  <rect x="900" y="300" width="250" height="60" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="1025" y="335" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#e9eef7">NBP API</text>
+
+  <line x1="210" y1="65" x2="260" y2="95" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="345" y1="120" x2="360" y2="150" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="345" y1="120" x2="360" y2="230" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+
+  <line x1="460" y1="175" x2="520" y2="175" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="460" y1="255" x2="520" y2="255" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="460" y1="255" x2="520" y2="335" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="460" y1="255" x2="520" y2="405" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="460" y1="255" x2="520" y2="475" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="460" y1="255" x2="520" y2="610" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+
+  <line x1="720" y1="175" x2="720" y2="220" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="720" y1="335" x2="900" y2="330" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)" />
+</svg>

@@ -3,6 +3,11 @@ export const NO_INTERNET_MESSAGE =
 export const REQUEST_TIMEOUT_MESSAGE = 'Request timeout'
 export const GENERIC_ERROR_MESSAGE = 'Unable to run the analysis. Please try again later.'
 
+/**
+ * Resolves a user-facing error message from a thrown value.
+ * @param {unknown} err
+ * @returns {string|null}
+ */
 export function resolveErrorMessage(err) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return NO_INTERNET_MESSAGE

@@ -1,9 +1,9 @@
 export const CURRENCIES = [
-  { value: 'PLN', label: 'PLN – Polish zloty' },
-  { value: 'EUR', label: 'EUR – euro' },
-  { value: 'USD', label: 'USD – US dollar' },
-  { value: 'CNY', label: 'CNY – Chinese yuan' },
-  { value: 'GBP', label: 'GBP – British pound' },
+  { value: 'PLN', label: 'PLN - Polish zloty' },
+  { value: 'EUR', label: 'EUR - euro' },
+  { value: 'USD', label: 'USD - US dollar' },
+  { value: 'CNY', label: 'CNY - Chinese yuan' },
+  { value: 'GBP', label: 'GBP - British pound' },
 ]
 
 export const PERIODS = [

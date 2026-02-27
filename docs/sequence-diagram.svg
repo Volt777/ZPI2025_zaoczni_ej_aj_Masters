@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2a3656" />
+    </marker>
+  </defs>
+
+  <rect x="10" y="10" width="1180" height="680" rx="12" fill="#0b0d12" stroke="#26304a" />
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#e9eef7">
+    <rect x="40" y="40" width="120" height="36" rx="6" fill="#131826" stroke="#2a3656" />
+    <text x="100" y="63" text-anchor="middle">User</text>
+
+    <rect x="200" y="40" width="120" height="36" rx="6" fill="#131826" stroke="#2a3656" />
+    <text x="260" y="63" text-anchor="middle">SectionA</text>
+
+    <rect x="360" y="40" width="120" height="36" rx="6" fill="#131826" stroke="#2a3656" />
+    <text x="420" y="63" text-anchor="middle">nbpClient</text>
+
+    <rect x="520" y="40" width="120" height="36" rx="6" fill="#131826" stroke="#2a3656" />
+    <text x="580" y="63" text-anchor="middle">NBP API</text>
+
+    <rect x="680" y="40" width="120" height="36" rx="6" fill="#131826" stroke="#2a3656" />
+    <text x="740" y="63" text-anchor="middle">analysis</text>
+
+    <rect x="840" y="40" width="120" height="36" rx="6" fill="#131826" stroke="#2a3656" />
+    <text x="900" y="63" text-anchor="middle">UI</text>
+  </g>
+
+  <g stroke="#2a3656" stroke-dasharray="4 4">
+    <line x1="100" y1="80" x2="100" y2="640" />
+    <line x1="260" y1="80" x2="260" y2="640" />
+    <line x1="420" y1="80" x2="420" y2="640" />
+    <line x1="580" y1="80" x2="580" y2="640" />
+    <line x1="740" y1="80" x2="740" y2="640" />
+    <line x1="900" y1="80" x2="900" y2="640" />
+  </g>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#e9eef7" stroke="#2a3656" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="100" y1="120" x2="260" y2="120" />
+    <text x="180" y="110" text-anchor="middle" fill="#9fb2d4" stroke="none">Click Calculate</text>
+
+    <line x1="260" y1="160" x2="900" y2="160" />
+    <text x="580" y="150" text-anchor="middle" fill="#9fb2d4" stroke="none">Set loading true</text>
+
+    <line x1="260" y1="200" x2="420" y2="200" />
+    <text x="340" y="190" text-anchor="middle" fill="#9fb2d4" stroke="none">realSeries(from,to,base,quote)</text>
+
+    <line x1="420" y1="240" x2="580" y2="240" />
+    <text x="500" y="230" text-anchor="middle" fill="#9fb2d4" stroke="none">GET rates (chunked)</text>
+
+    <line x1="580" y1="280" x2="420" y2="280" />
+    <text x="500" y="270" text-anchor="middle" fill="#9fb2d4" stroke="none">rates JSON</text>
+
+    <line x1="420" y1="320" x2="260" y2="320" />
+    <text x="340" y="310" text-anchor="middle" fill="#9fb2d4" stroke="none">points[]</text>
+
+    <line x1="260" y1="360" x2="740" y2="360" />
+    <text x="500" y="350" text-anchor="middle" fill="#9fb2d4" stroke="none">computeSessionsAndStats(points)</text>
+
+    <line x1="740" y1="400" x2="260" y2="400" />
+    <text x="500" y="390" text-anchor="middle" fill="#9fb2d4" stroke="none">sessions + stats</text>
+
+    <line x1="260" y1="440" x2="900" y2="440" />
+    <text x="580" y="430" text-anchor="middle" fill="#9fb2d4" stroke="none">Render tables, set loading false</text>
+  </g>
+
+  <rect x="250" y="490" width="320" height="80" rx="8" fill="#131826" stroke="#2a3656" />
+  <text x="260" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#e9eef7">Error path:</text>
+  <text x="260" y="535" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#e9eef7">resolveErrorMessage(err)</text>
+  <text x="260" y="555" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#e9eef7">show alert in UI</text>
+</svg>

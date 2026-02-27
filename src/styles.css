@@ -82,19 +82,34 @@ h1 { font-size: 20px; margin: 0 0 10px; }
   box-shadow: 0 12px 28px rgba(0,0,0,.22);
 }
 
+.card-muted {
+  background: #0f1422;
+  margin-top: 16px;
+}
+
+.card-muted-tight {
+  margin-top: 12px;
+}
+
 .headerRow {
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   overflow: hidden;
 }
 
 .headerRow > div {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.headerRow > button {
+  flex: 0 0 auto;
+  margin-left: auto;
 }
 
 .app-header {
@@ -282,17 +297,4 @@ button:disabled { opacity: .6; cursor: not-allowed; }
   .table { display: block !important; width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
   .table th, .table td { padding: 6px 8px !important; font-size: 12px !important; white-space: nowrap !important; }
   .smallNote { font-size: 11px !important; margin-top: 6px !important; }
-}
-.headerRow {
-  flex-wrap: nowrap;
-}
-
-.headerRow > div {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.headerRow > button {
-  flex: 0 0 auto;
-  margin-left: auto;
 }

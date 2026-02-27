@@ -1,5 +1,5 @@
+import { addDays, daysBetween } from './dateUtils'
 import { round4 } from './math'
-import { buildHistogram, median, mode, stdDev, coefVar } from './math'
 import { REQUEST_TIMEOUT_MESSAGE } from './errorHandling'
 
 const MAX_DAYS_PER_REQUEST = 93
@@ -7,25 +7,12 @@ const NBP_BASE = 'https://api.nbp.pl/api'
 const REQUEST_TIMEOUT_MS = 30000
 export { REQUEST_TIMEOUT_MESSAGE }
 
-function addDays(yyyyMmDd, days) {
-  const d = new Date(yyyyMmDd + 'T00:00:00')
-  d.setDate(d.getDate() + days)
-  return formatDate(d)
-}
-
-function formatDate(d) {
-  const yyyy = d.getFullYear()
-  const mm = String(d.getMonth() + 1).padStart(2, '0')
-  const dd = String(d.getDate()).padStart(2, '0')
-  return `${yyyy}-${mm}-${dd}`
-}
-
-function daysBetween(a, b) {
-  const da = new Date(a + 'T00:00:00')
-  const db = new Date(b + 'T00:00:00')
-  return Math.floor((db - da) / (1000 * 60 * 60 * 24))
-}
-
+/**
+ * Fetches JSON from the NBP API with timeout support.
+ * @param {string} url
+ * @param {AbortSignal} signal
+ * @returns {Promise<any>}
+ */
 async function fetchJson(url, signal) {
   try {
     const res = await fetch(url, { headers: { Accept: 'application/json' }, signal })
@@ -42,6 +29,14 @@ async function fetchJson(url, signal) {
   }
 }
 
+/**
+ * Fetches a single NBP rate chunk for a currency code.
+ * @param {string} code
+ * @param {string} start
+ * @param {string} end
+ * @param {AbortSignal} signal
+ * @returns {Promise<{ date: string, rate: number }[]>}
+ */
 async function fetchMidRatesChunk(code, start, end, signal) {
   const url = `${NBP_BASE}/exchangerates/rates/a/${code}/${start}/${end}/?format=json`
   const json = await fetchJson(url, signal)
@@ -54,6 +49,14 @@ async function fetchMidRatesChunk(code, start, end, signal) {
   return rates
 }
 
+/**
+ * Fetches a currency rate range, split into NBP-sized chunks.
+ * @param {string} code
+ * @param {string} start
+ * @param {string} end
+ * @param {AbortSignal} signal
+ * @returns {Promise<{ date: string, rate: number }[]>}
+ */
 async function fetchMidRatesRange(code, start, end, signal) {
   if (code === 'PLN') return []
 
@@ -75,6 +78,11 @@ async function fetchMidRatesRange(code, start, end, signal) {
   return out
 }
 
+/**
+ * Builds a real exchange-rate series for a base/quote pair.
+ * @param {{ from: string, to: string, base: string, quote: string }} params
+ * @returns {Promise<{ date: string, rate: number }[]>}
+ */
 export async function realSeries({ from, to, base, quote }) {
   const needBase = base !== 'PLN'
   const needQuote = quote !== 'PLN'
@@ -123,34 +131,4 @@ export async function realSeries({ from, to, base, quote }) {
   } finally {
     clearTimeout(timeoutId)
   }
-}
-
-
-export function computeSessionsAndStats(points) {
-  const rates = points.map(p => round4(p.rate))
-
-  let up = 0, down = 0, flat = 0
-  for (let i = 1; i < rates.length; i++) {
-    if (rates[i] > rates[i - 1]) up++
-    else if (rates[i] < rates[i - 1]) down++
-    else flat++
-  }
-
-  const med = median(rates)
-  const mod = mode(rates)
-  const sd = stdDev(rates)
-  const cv = coefVar(rates)
-
-  return {
-    sessions: { up, flat, down },
-    stats: { median: med, mode: mod, stdDev: sd, coefVar: cv },
-  }
-}
-
-export function computeHistogram(points) {
-  const rates = points.map(p => round4(p.rate))
-  const deltas = []
-  for (let i = 1; i < rates.length; i++) deltas.push(round4(rates[i] - rates[i - 1]))
-
-  return buildHistogram(deltas, 12)
 }

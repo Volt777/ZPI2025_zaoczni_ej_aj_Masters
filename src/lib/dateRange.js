@@ -1,10 +1,10 @@
-export function formatDate(d) {
-  const yyyy = d.getFullYear()
-  const mm = String(d.getMonth() + 1).padStart(2, '0')
-  const dd = String(d.getDate()).padStart(2, '0')
-  return `${yyyy}-${mm}-${dd}`
-}
+import { formatDate } from './dateUtils'
 
+/**
+ * Builds a date range ending today based on the selected period.
+ * @param {'1W'|'2W'|'1M'|'1Q'|'6M'|'1Y'} period
+ * @returns {{ from: string, to: string }}
+ */
 export function rangeFromPeriod(period) {
   const to = new Date()
   const from = new Date(to)
@@ -20,6 +20,11 @@ export function rangeFromPeriod(period) {
   return { from: formatDate(from), to: formatDate(to) }
 }
 
+/**
+ * Builds a date range ending today for a histogram granularity.
+ * @param {'MONTHLY'|'QUARTERLY'} granularity
+ * @returns {{ from: string, to: string }}
+ */
 export function rangeForGranularity(granularity) {
   const to = new Date()
   const from = new Date(to)
